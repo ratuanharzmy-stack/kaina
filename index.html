@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAINA — Koleksi Baju Harian & Kasual</title>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1c1b18;
+      --muted: #66635c;
+      --accent: #2b4c3f;
+      --accent-hover: #1f382e;
+      --border: #e6e3dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: #f1efe9;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #e7efe9;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #e8ede9, #d7e2db);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-card small {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-card h2 {
+      font-size: 1.5rem;
+      margin: 8px 0;
+    }
+
+    /* Section Katalog */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb {
+      height: 190px;
+      background-color: #efede7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    /* Keunggulan & Form Order Singkat */
+    .info-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background-color: #fff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-3, .info-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">KAINA.ID</a>
+      <nav class="nav-links">
+        <a href="#katalog">Koleksi</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#pesan">Pesan</a>
+      </nav>
+      <a href="#pesan" class="btn">Order Sekarang</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div>
+        <span class="badge">Koleksi Baru • Siap Kirim</span>
+        <h1>Baju Nyaman untuk Aktivitas Harianmu.</h1>
+        <p>
+          Bahan adem, jahitan rapi, dan potongan kasual yang mudah dipadupadankan untuk kuliah, kerja santai, maupun hangout.
+        </p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn">Lihat Koleksi</a>
+          <a href="#pesan" class="btn btn-outline">Tanya Stok / Order</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div>
+          <small>BEST SELLER MINGGU INI</small>
+          <h2>Oversized Cotton Tee</h2>
+          <p class="card-desc">Katun combed 24s yang lembut, tidak menerawang, tersedia ukuran S–XL.</p>
+        </div>
+        <div>
+          <div class="price">Rp89.000</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section id="katalog" class="container">
+      <div class="section-header">
+        <h2>Koleksi Pilihan</h2>
+        <p>Ganti nama produk, harga, dan foto/gambar sesuai katalog usahamu.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="thumb">Ganti dengan &lt;img src="foto-1.jpg"&gt;</div>
+          <div class="card-body">
+            <h3>Basic Oversized Tee</h3>
+            <div class="price">Rp89.000</div>
+            <p class="card-desc">Potongan jatuh rapi, adem dipakai seharian, pilihan warna netral.</p>
+            <a href="#pesan" class="btn btn-outline">Pesan Produk Ini</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">Ganti dengan &lt;img src="foto-2.jpg"&gt;</div>
+          <div class="card-body">
+            <h3>Linen Casual Shirt</h3>
+            <div class="price">Rp145.000</div>
+            <p class="card-desc">Kemeja santai berbahan linen ringan, cocok untuk gaya semi-formal maupun kasual.</p>
+            <a href="#pesan" class="btn btn-outline">Pesan Produk Ini</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">Ganti dengan &lt;img src="foto-3.jpg"&gt;</div>
+          <div class="card-body">
+            <h3>Everyday Relaxed Pants</h3>
+            <div class="price">Rp159.000</div>
+            <p class="card-desc">Celana santai dengan pinggang elastis nyaman dan saku fungsional.</p>
+            <a href="#pesan" class="btn btn-outline">Pesan Produk Ini</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Keunggulan & Form Order -->
+    <section id="keunggulan" class="container">
+      <div id="pesan" class="info-box">
+        <div>
+          <h2>Kenapa Belanja di Sini?</h2>
+          <p class="card-desc">Cocok untuk ditonjolkan agar calon pembeli makin yakin checkout.</p>
+          <ul>
+            <li>Bahan pilihan yang nyaman dan tidak mudah melar</li>
+            <li>Pengecekan kualitas & kerapihan jahitan sebelum kirim</li>
+            <li>Bisa konsultasi ukuran (S, M, L, XL) sebelum pesan</li>
+            <li>Pengiriman rutin setiap hari kerja</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Form Pemesanan Cepat</h2>
+          <form onsubmit="kirimKeWhatsApp(event)">
+            <div>
+              <label for="nama">Nama Lengkap</label>
+              <input id="nama" type="text" placeholder="Contoh: Rina Putri" required />
+            </div>
+            <div>
+              <label for="produk">Pilih Produk & Ukuran</label>
+              <select id="produk">
+                <option value="Basic Oversized Tee (Rp89.000)">Basic Oversized Tee — Rp89.000</option>
+                <option value="Linen Casual Shirt (Rp145.000)">Linen Casual Shirt — Rp145.000</option>
+                <option value="Everyday Relaxed Pants (Rp159.000)">Everyday Relaxed Pants — Rp159.000</option>
+              </select>
+            </div>
+            <div>
+              <label for="catatan">Ukuran / Warna / Catatan</label>
+              <textarea id="catatan" rows="2" placeholder="Contoh: Ukuran L, warna Sage, kirim ke Bandung"></textarea>
+            </div>
+            <button type="submit" class="btn">Kirim Pesanan ke WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 KAINA.ID • Usaha Baju Lokal
+    </div>
+  </footer>
+
+  <script>
+    function kirimKeWhatsApp(event) {
+      event.preventDefault();
+      // Ganti nomor WA di bawah ini (format internasional tanpa tanda + dan spasi, misal 6281234567890)
+      const nomorWA = "6281234567890";
+      const nama = document.getElementById("nama").value.trim();
+      const produk = document.getElementById("produk").value;
+      const catatan = document.getElementById("catatan").value.trim();
+
+      const pesan =
+        `Halo kak, saya mau pesan:\n` +
+        `• Nama: ${nama}\n` +
+        `• Produk: ${produk}\n` +
+        `• Catatan: ${catatan || "-"}`;
+
+      const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
